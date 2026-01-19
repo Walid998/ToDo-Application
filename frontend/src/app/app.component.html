@@ -1,0 +1,23 @@
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo">
+      <span class="logo-icon">✓</span>
+      <span class="logo-text">TaskFlow</span>
+    </div>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+
+    <div class="user-menu">
+      <button class="user-avatar" title="Account">
+        <span class="avatar-icon">👤</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="app-content">
+  <router-outlet />
+</main>

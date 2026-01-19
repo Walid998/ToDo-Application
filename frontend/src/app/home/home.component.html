@@ -1,0 +1,45 @@
+<div class="todo-container">
+
+  @if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+  }
+  <ul>
+    <!-- Fixed card for adding new todos -->
+    <li class="add-todo-card">
+      <input [(ngModel)]="newTodoTitle" placeholder="What needs to be done?">
+      <textarea [(ngModel)]="newTodoDescription" placeholder="Description"></textarea>
+      <select [(ngModel)]="newTodoPriority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button (click)='addTodo()'>Add Todo</button>
+    </li>
+
+    <!-- Existing todos -->
+    @if (isLoading) {
+      <div class="spinner">Loading your tasks...</div>
+    } @else {
+      @for (todo of todos; track todo.id) {
+        <li class="todo-item">
+          <input type="checkbox" [checked]="todo.completed" (change)="toggleTodo(todo)">
+          <span class="todo-title">
+            {{ todo.title }}
+          </span>
+          <textarea [(ngModel)]="todo.description" placeholder="Description"></textarea>
+          <div class="todo-actions">
+            <select [(ngModel)]="todo.priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button (click)="updateTodo(todo)">Update</button>
+            <button class="btn-delete" (click)="deleteTodo(todo.id!)">Delete</button>
+          </div>
+        </li>
+      } @empty {
+        <li class="empty-state">No tasks yet! Add your first todo above.</li>
+      }
+    }
+  </ul>
+</div>
